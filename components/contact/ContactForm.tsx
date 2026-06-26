@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Send, CheckCircle, AlertCircle } from "lucide-react";
+import { Send, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 interface ContactFormProps {
@@ -10,52 +11,51 @@ interface ContactFormProps {
   services?: { title: string; slug: string }[];
 }
 
+function buildWhatsAppMessage(
+  data: Record<string, FormDataEntryValue>,
+  type: "general" | "booking"
+) {
+  const lines = [
+    type === "booking"
+      ? "Hello Maan, I would like to book a consultation."
+      : "Hello Maan, I have an inquiry.",
+    "",
+    `Name: ${data.name}`,
+    `Email: ${data.email}`,
+    data.phone ? `Phone: ${data.phone}` : null,
+    type === "booking" && data.service ? `Service: ${data.service}` : null,
+    type === "booking" && data.date ? `Preferred Date: ${data.date}` : null,
+    type === "general" && data.subject ? `Subject: ${data.subject}` : null,
+    "",
+    `Message: ${data.message}`,
+  ].filter(Boolean);
+
+  return lines.join("\n");
+}
+
 export function ContactForm({
   type = "general",
   services = [],
 }: ContactFormProps) {
-  const [status, setStatus] = useState<
-    "idle" | "loading" | "success" | "error"
-  >("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
   const [message, setMessage] = useState("");
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("loading");
-    setMessage("");
 
     const form = e.currentTarget;
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
+    const text = encodeURIComponent(buildWhatsAppMessage(data, type));
 
-    try {
-      const endpoint =
-        type === "booking" ? "/api/booking" : "/api/contact";
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
+    window.open(`${siteConfig.social.whatsapp}?text=${text}`, "_blank", "noopener,noreferrer");
 
-      const result = await res.json();
-
-      if (!res.ok) {
-        throw new Error(result.error || "Something went wrong");
-      }
-
-      setStatus("success");
-      setMessage(
-        type === "booking"
-          ? "Your booking request has been received. We'll be in touch within 24 hours."
-          : "Thank you for your message. We'll respond shortly."
-      );
-      form.reset();
-    } catch (err) {
-      setStatus("error");
-      setMessage(
-        err instanceof Error ? err.message : "Failed to send. Please try again."
-      );
-    }
+    setStatus("success");
+    setMessage(
+      "WhatsApp is opening with your message. Send it there to reach Maan directly."
+    );
+    form.reset();
   }
 
   const inputClass =
@@ -169,18 +169,9 @@ export function ContactForm({
         />
       </div>
 
-      <input type="hidden" name="type" value={type} />
-
       {status === "success" && (
         <div className="flex items-center gap-3 border border-green-200 bg-green-50 p-4 text-sm text-green-800">
           <CheckCircle size={18} />
-          {message}
-        </div>
-      )}
-
-      {status === "error" && (
-        <div className="flex items-center gap-3 border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-          <AlertCircle size={18} />
           {message}
         </div>
       )}
@@ -194,10 +185,10 @@ export function ContactForm({
       >
         {status !== "loading" && <Send size={16} />}
         {status === "loading"
-          ? "Sending..."
+          ? "Opening..."
           : type === "booking"
-            ? "Request Booking"
-            : "Send Message"}
+            ? "Send via WhatsApp"
+            : "Send via WhatsApp"}
       </Button>
     </form>
   );

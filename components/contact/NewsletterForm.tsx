@@ -3,32 +3,24 @@
 import { useState } from "react";
 import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { siteConfig } from "@/lib/site-config";
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success">("idle");
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setStatus("loading");
-
-    try {
-      const res = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-
-      if (!res.ok) {
-        const data = await res.json();
-        throw new Error(data.error);
-      }
-
-      setStatus("success");
-      setEmail("");
-    } catch {
-      setStatus("error");
-    }
+    const subject = encodeURIComponent("Newsletter subscription — Maan Fashion");
+    const body = encodeURIComponent(
+      `Hello Maan,\n\nPlease add me to your newsletter list.\n\nEmail: ${email}`
+    );
+    window.open(
+      `mailto:${siteConfig.email}?subject=${subject}&body=${body}`,
+      "_self"
+    );
+    setStatus("success");
+    setEmail("");
   }
 
   return (
@@ -49,15 +41,14 @@ export function NewsletterForm() {
           required
           className="flex-1 border border-cream/15 bg-cream/5 px-4 py-3 text-sm text-cream placeholder:text-cream/30 focus:border-gold focus:outline-none"
         />
-        <Button type="submit" variant="gold" disabled={status === "loading"}>
-          {status === "loading" ? "..." : "Subscribe"}
+        <Button type="submit" variant="gold">
+          Subscribe
         </Button>
       </form>
       {status === "success" && (
-        <p className="mt-3 text-sm text-gold-light">Welcome to the Maan circle.</p>
-      )}
-      {status === "error" && (
-        <p className="mt-3 text-sm text-red-300">Please try again.</p>
+        <p className="mt-3 text-sm text-gold-light">
+          Your email app is opening to complete your subscription.
+        </p>
       )}
     </div>
   );
