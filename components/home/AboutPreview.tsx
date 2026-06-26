@@ -32,9 +32,9 @@ export function AboutPreview() {
             <div className="gold-line my-8 w-16" />
             <p className="text-base font-light leading-relaxed text-cream/70 md:text-lg">
               Maan is a visionary fashion designer whose work transcends trends
-              to create timeless pieces of wearable art. With ateliers in New
-              Based in Mogadishu, Somalia, Maan has dressed brides, celebrities, and
-              brides who seek nothing less than perfection.
+              to create timeless pieces of wearable art. Based in Mogadishu,
+              Somalia, Maan has dressed brides, celebrities, and clients who
+              seek nothing less than perfection.
             </p>
             <p className="mt-4 text-base font-light leading-relaxed text-cream/70 md:text-lg">
               Every creation begins with an intimate conversation — understanding
