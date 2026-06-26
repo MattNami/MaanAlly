@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { PortraitImage } from "@/components/ui/PortraitImage";
 
 export function AboutPreview() {
   return (
@@ -8,14 +8,16 @@ export function AboutPreview() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <FadeIn direction="left">
-            <div className="relative aspect-[4/5] overflow-hidden">
-              <Image
-                src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=800&q=80"
-                alt="Maan - Fashion Designer at work"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
+            <div className="relative mx-auto max-w-md">
+              <div className="absolute -inset-4 border border-gold/20" />
+              <div className="relative flex aspect-[4/5] items-end justify-center overflow-hidden bg-ink/20">
+                <PortraitImage
+                  width={480}
+                  height={600}
+                  className="relative z-10 h-[95%] w-auto object-contain object-bottom"
+                  sizes="(max-width: 1024px) 90vw, 480px"
+                />
+              </div>
               <div className="absolute -bottom-6 -right-6 hidden h-48 w-48 border border-gold/30 lg:block" />
             </div>
           </FadeIn>

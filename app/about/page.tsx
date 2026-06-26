@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { PortraitImage } from "@/components/ui/PortraitImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Metadata } from "next";
 
@@ -69,15 +70,16 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative flex h-[60vh] min-h-[400px] items-end overflow-hidden">
-        <Image
-          src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=1600&q=80"
-          alt="About Maan Fashion Designer"
-          fill
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+      <section className="relative flex h-[60vh] min-h-[400px] items-end overflow-hidden bg-ink">
+        <div className="absolute inset-0 flex items-end justify-center opacity-40">
+          <PortraitImage
+            width={600}
+            height={800}
+            priority
+            className="h-full w-auto max-w-none object-contain object-bottom"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/30" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-16 lg:px-8">
           <FadeIn>
             <span className="font-accent text-xs tracking-[0.35em] uppercase text-gold">
@@ -98,9 +100,7 @@ export default function AboutPage() {
                 <div className="absolute -inset-4 border border-gold/20" />
                 <div className="absolute -bottom-6 -right-6 hidden h-40 w-40 border border-gold/15 lg:block" />
                 <div className="relative flex aspect-[3/4] items-end justify-center overflow-hidden bg-gradient-to-b from-cream-dark/50 via-champagne to-cream">
-                  <Image
-                    src="/images/maan-portrait.png"
-                    alt="Maan — Fashion Designer"
+                  <PortraitImage
                     width={480}
                     height={640}
                     className="relative z-10 h-[94%] w-auto object-contain object-bottom drop-shadow-[0_24px_48px_rgba(10,10,10,0.12)]"

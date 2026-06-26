@@ -2,6 +2,7 @@ import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Button } from "@/components/ui/Button";
+import { PortraitImage } from "@/components/ui/PortraitImage";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -31,9 +32,7 @@ export default async function PortfolioPage() {
                 <div className="absolute -inset-4 rounded-full border border-gold/20" />
                 <div className="absolute -inset-8 rounded-full border border-gold/10" />
                 <div className="relative flex aspect-[3/4] items-end justify-center overflow-hidden rounded-sm bg-gradient-to-b from-cream-dark/40 via-champagne to-cream">
-                  <Image
-                    src="/images/maan-portrait.png"
-                    alt="Maan — Fashion Designer"
+                  <PortraitImage
                     width={480}
                     height={640}
                     priority
