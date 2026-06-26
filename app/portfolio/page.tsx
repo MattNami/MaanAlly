@@ -25,30 +25,28 @@ export default async function PortfolioPage() {
         <div className="absolute inset-0 luxury-gradient opacity-[0.03]" />
         <div className="absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/10 blur-3xl" />
 
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-            <FadeIn direction="left">
-              <div className="relative mx-auto max-w-md lg:max-w-none">
-                <div className="absolute -inset-4 rounded-full border border-gold/20" />
-                <div className="absolute -inset-8 rounded-full border border-gold/10" />
-                <div className="relative flex aspect-[3/4] items-end justify-center overflow-hidden rounded-sm bg-gradient-to-b from-cream-dark/40 via-champagne to-cream">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center gap-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-20">
+            <FadeIn direction="left" className="w-full max-w-sm sm:max-w-md lg:max-w-none">
+              <div className="relative mx-auto w-full">
+                <div className="absolute -inset-3 rounded-full border border-gold/20 sm:-inset-4" />
+                <div className="relative flex aspect-[3/4] max-h-[70vh] items-end justify-center overflow-hidden rounded-sm bg-gradient-to-b from-cream-dark/40 via-champagne to-cream sm:max-h-none">
                   <PortraitImage
                     width={480}
                     height={640}
                     priority
-                    className="relative z-10 h-[92%] w-auto object-contain object-bottom drop-shadow-[0_20px_40px_rgba(10,10,10,0.15)]"
-                    sizes="(max-width: 1024px) 90vw, 480px"
+                    className="relative z-10 h-[92%] w-auto max-w-full object-contain object-bottom drop-shadow-[0_20px_40px_rgba(10,10,10,0.15)]"
+                    sizes="(max-width: 1024px) 85vw, 480px"
                   />
                 </div>
-                <div className="absolute -bottom-4 -right-4 hidden h-32 w-32 border border-gold/30 lg:block" />
               </div>
             </FadeIn>
 
-            <FadeIn direction="right" delay={0.15}>
+            <FadeIn direction="right" delay={0.15} className="w-full text-center lg:text-left">
               <span className="font-accent text-xs tracking-[0.35em] uppercase text-gold">
                 The Designer
               </span>
-              <h1 className="mt-4 font-display text-5xl font-light leading-tight md:text-6xl lg:text-7xl">
+              <h1 className="mt-4 font-display text-4xl font-light leading-tight sm:text-5xl md:text-6xl lg:text-7xl">
                 Maan
               </h1>
               <p className="mt-2 font-display text-xl italic text-gold-dark md:text-2xl">
@@ -64,7 +62,7 @@ export default async function PortfolioPage() {
                 From bespoke bridal gowns to runway-ready masterpieces, Maan
                 designs for the modern woman who carries grace in every step.
               </p>
-              <div className="mt-10 flex flex-wrap gap-4">
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
                 <Button href="/contact" variant="primary">
                   Book Consultation
                 </Button>

@@ -12,10 +12,11 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isHome = pathname === "/" || pathname === "";
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -35,10 +36,10 @@ export function Header() {
   const headerBg =
     scrolled || !isHome
       ? "bg-cream/95 backdrop-blur-md shadow-sm"
-      : "bg-transparent";
+      : "bg-gradient-to-b from-ink/70 via-ink/30 to-transparent backdrop-blur-[2px] max-lg:from-ink/80";
 
   const textColor =
-    scrolled || !isHome ? "text-ink" : "text-cream";
+    scrolled || !isHome ? "text-ink" : "text-cream max-lg:text-cream";
 
   return (
     <>

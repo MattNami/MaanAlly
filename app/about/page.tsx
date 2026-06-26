@@ -92,25 +92,24 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-24 md:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="flex flex-col items-center gap-16 lg:flex-row lg:items-center">
-            <FadeIn className="w-full lg:w-1/2">
-              <div className="relative mx-auto max-w-md lg:max-w-none">
-                <div className="absolute -inset-4 border border-gold/20" />
-                <div className="absolute -bottom-6 -right-6 hidden h-40 w-40 border border-gold/15 lg:block" />
-                <div className="relative flex aspect-[3/4] items-end justify-center overflow-hidden bg-gradient-to-b from-cream-dark/50 via-champagne to-cream">
+      <section className="py-16 md:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center gap-12 lg:flex-row lg:items-center lg:gap-16">
+            <FadeIn className="w-full max-w-sm sm:max-w-md lg:w-1/2">
+              <div className="relative mx-auto w-full">
+                <div className="absolute -inset-3 border border-gold/20 sm:-inset-4" />
+                <div className="relative flex aspect-[3/4] max-h-[70vh] items-end justify-center overflow-hidden bg-gradient-to-b from-cream-dark/50 via-champagne to-cream sm:max-h-none">
                   <PortraitImage
                     width={480}
                     height={640}
-                    className="relative z-10 h-[94%] w-auto object-contain object-bottom drop-shadow-[0_24px_48px_rgba(10,10,10,0.12)]"
-                    sizes="(max-width: 1024px) 90vw, 480px"
+                    className="relative z-10 h-[94%] w-auto max-w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(10,10,10,0.12)]"
+                    sizes="(max-width: 1024px) 85vw, 480px"
                     priority
                   />
                 </div>
               </div>
             </FadeIn>
-            <FadeIn delay={0.2} className="w-full lg:w-1/2">
+            <FadeIn delay={0.2} className="w-full text-center lg:w-1/2 lg:text-left">
               <h2 className="font-display text-3xl font-light md:text-4xl">
                 A Vision Born from
                 <span className="italic text-gold-dark"> Passion</span>

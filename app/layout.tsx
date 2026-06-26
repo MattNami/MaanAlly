@@ -28,6 +28,11 @@ const cinzel = Cinzel({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_BASE_PATH
+      ? `https://mattnami.github.io${process.env.NEXT_PUBLIC_BASE_PATH}`
+      : "http://localhost:3000"
+  ),
   title: {
     default: `${siteConfig.fullName} | Luxury Fashion Designer`,
     template: `%s | ${siteConfig.fullName}`,
@@ -46,6 +51,12 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     type: "website",
   },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
